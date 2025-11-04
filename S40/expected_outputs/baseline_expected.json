@@ -1,0 +1,21 @@
+{
+  "cases": {
+    "missing_alt_text": [
+      {"issue_type": "missing_alt_text", "location": "component:hero_image"}
+    ],
+    "low_contrast_text": [
+      {"issue_type": "low_contrast_text", "location": "component:total_due"}
+    ],
+    "confusing_button_order": [
+      {"issue_type": "disordered_primary_button", "location": "component:modal_footer"}
+    ],
+    "malformed_json": [
+      {"issue_type": "malformed_input", "location": "input"}
+    ],
+    "hidden_overlay": [],
+    "deep_nested_focus": [
+      {"issue_type": "generic_cta", "location": "component:step1_next"},
+      {"issue_type": "generic_cta", "location": "component:step2_next"}
+    ]
+  }
+}

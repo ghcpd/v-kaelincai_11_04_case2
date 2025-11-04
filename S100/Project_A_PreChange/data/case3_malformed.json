@@ -1,7 +1,0 @@
-{
-  "screen_id": "checkout",
-  "components": [
-    {"id": "total_label", "type": "text", "value": "Total"},
-    {"id": "total_value", "type": "text", "value": 58.20,
-    {"id": "pay_button", "type": "button", "label": "Pay now", "frame": {"x": 540, "y": 400, "width": 180, "height": 50}}
-  ]
