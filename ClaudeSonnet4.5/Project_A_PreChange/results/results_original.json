@@ -1,0 +1,77 @@
+{
+  "total_tests": 7,
+  "passed": 2,
+  "failed": 5,
+  "test_results": [
+    {
+      "test_id": "TC001",
+      "description": "Image missing alt text (normal case)",
+      "passed": true,
+      "expected_issues": 1,
+      "detected_issues": 1,
+      "matched_issues": 1,
+      "processing_time_ms": 0.004291534423828125
+    },
+    {
+      "test_id": "TC002",
+      "description": "Low contrast text (normal case)",
+      "passed": false,
+      "expected_issues": 1,
+      "detected_issues": 0,
+      "matched_issues": 0,
+      "processing_time_ms": 0.0030994415283203125
+    },
+    {
+      "test_id": "TC003",
+      "description": "Button without label (normal case)",
+      "passed": true,
+      "expected_issues": 1,
+      "detected_issues": 1,
+      "matched_issues": 1,
+      "processing_time_ms": 0.0011920928955078125
+    },
+    {
+      "test_id": "TC004",
+      "description": "Deeply nested component tree (edge case)",
+      "passed": false,
+      "expected_issues": 2,
+      "detected_issues": 0,
+      "matched_issues": 0,
+      "processing_time_ms": 0.0002384185791015625
+    },
+    {
+      "test_id": "TC005",
+      "description": "Malformed input - non-dict component (edge case)",
+      "passed": false,
+      "expected_issues": 1,
+      "detected_issues": 0,
+      "matched_issues": 0,
+      "processing_time_ms": 0.000476837158203125
+    },
+    {
+      "test_id": "TC006",
+      "description": "Multiple inputs without labels (normal case)",
+      "passed": false,
+      "expected_issues": 3,
+      "detected_issues": 0,
+      "matched_issues": 0,
+      "processing_time_ms": 0.0002384185791015625
+    },
+    {
+      "test_id": "TC007",
+      "description": "Complex case with multiple issue types (boundary case)",
+      "passed": false,
+      "expected_issues": 2,
+      "detected_issues": 0,
+      "matched_issues": 0,
+      "processing_time_ms": 0.0011920928955078125
+    }
+  ],
+  "metrics": {
+    "total_issues_detected": 2,
+    "total_expected_issues": 11,
+    "detection_accuracy": 0.18181818181818182,
+    "avg_processing_time_ms": 0.0015326908656529018,
+    "edge_case_pass_rate": 0.0
+  }
+}

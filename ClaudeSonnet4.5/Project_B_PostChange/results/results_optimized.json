@@ -1,0 +1,86 @@
+{
+  "total_tests": 7,
+  "passed": 3,
+  "failed": 4,
+  "test_results": [
+    {
+      "test_id": "TC001",
+      "description": "Image missing alt text (normal case)",
+      "passed": true,
+      "expected_issues": 1,
+      "detected_issues": 1,
+      "matched_issues": 1,
+      "false_positives": 0,
+      "processing_time_ms": 0.007152557373046875
+    },
+    {
+      "test_id": "TC002",
+      "description": "Low contrast text (normal case)",
+      "passed": true,
+      "expected_issues": 1,
+      "detected_issues": 1,
+      "matched_issues": 1,
+      "false_positives": 0,
+      "processing_time_ms": 0.05602836608886719
+    },
+    {
+      "test_id": "TC003",
+      "description": "Button without label (normal case)",
+      "passed": true,
+      "expected_issues": 1,
+      "detected_issues": 1,
+      "matched_issues": 1,
+      "false_positives": 0,
+      "processing_time_ms": 0.0705718994140625
+    },
+    {
+      "test_id": "TC004",
+      "description": "Deeply nested component tree (edge case)",
+      "passed": false,
+      "expected_issues": 2,
+      "detected_issues": 0,
+      "matched_issues": 0,
+      "false_positives": 0,
+      "processing_time_ms": 0.001430511474609375
+    },
+    {
+      "test_id": "TC005",
+      "description": "Malformed input - non-dict component (edge case)",
+      "passed": false,
+      "expected_issues": 1,
+      "detected_issues": 0,
+      "matched_issues": 0,
+      "false_positives": 0,
+      "processing_time_ms": 0.0007152557373046875
+    },
+    {
+      "test_id": "TC006",
+      "description": "Multiple inputs without labels (normal case)",
+      "passed": false,
+      "expected_issues": 3,
+      "detected_issues": 0,
+      "matched_issues": 0,
+      "false_positives": 0,
+      "processing_time_ms": 0.0007152557373046875
+    },
+    {
+      "test_id": "TC007",
+      "description": "Complex case with multiple issue types (boundary case)",
+      "passed": false,
+      "expected_issues": 2,
+      "detected_issues": 1,
+      "matched_issues": 1,
+      "false_positives": 0,
+      "processing_time_ms": 0.015735626220703125
+    }
+  ],
+  "metrics": {
+    "total_issues_detected": 4,
+    "total_expected_issues": 11,
+    "detection_accuracy": 0.36363636363636365,
+    "avg_processing_time_ms": 0.021764210292271206,
+    "edge_case_pass_rate": 0.0,
+    "suggestion_coverage": 0.36363636363636365,
+    "false_positive_rate": 0.0
+  }
+}

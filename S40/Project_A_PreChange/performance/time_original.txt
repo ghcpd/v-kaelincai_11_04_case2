@@ -1,6 +1,0 @@
-missing_alt_text,0.033
-low_contrast_text,0.027
-confusing_button_order,0.017
-malformed_json,0.052
-hidden_overlay,0.009
-deep_nested_focus,0.018
