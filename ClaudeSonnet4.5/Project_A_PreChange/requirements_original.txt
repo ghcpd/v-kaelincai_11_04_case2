@@ -1,0 +1,2 @@
+# Baseline UI/UX Analyzer Dependencies
+# Minimal dependencies for basic heuristic analysis
