@@ -1,0 +1,374 @@
+[
+  {
+    "id": "missing_alt_text_basic",
+    "description": "Hero image on the home screen is missing descriptive alt text, blocking screen readers.",
+    "tags": ["normal", "accessibility"],
+    "input": {
+      "type": "ui_json",
+      "payload": {
+        "screen_id": "home",
+        "components": [
+          {
+            "id": "hero_image",
+            "type": "image",
+            "role": "content",
+            "alt_text": "",
+            "bounding_box": [0, 0, 1440, 560],
+            "metadata": {
+              "description_hint": "A diverse team collaborating in an open office",
+              "source": "Project_A_PreChange/data/case1_placeholder.png"
+            }
+          },
+          {
+            "id": "hero_cta",
+            "type": "button",
+            "label": "Learn more",
+            "bounding_box": [520, 420, 920, 492]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "baseline": {
+        "status": "pass",
+        "suggestions": [
+          {
+            "issue_type": "missing_alt_text",
+            "severity": "high",
+            "location": {"component_id": "hero_image"},
+            "suggested_fix": {
+              "summary": "Add descriptive alt text to the hero image",
+              "patch": null
+            },
+            "confidence": 0.72
+          }
+        ],
+        "acceptance_criteria": [
+          {
+            "rule": "must_include_key",
+            "key": "alt_text",
+            "target_issue": "missing_alt_text"
+          }
+        ]
+      },
+      "optimized": {
+        "status": "pass",
+        "suggestions": [
+          {
+            "issue_type": "missing_alt_text",
+            "severity": "high",
+            "location": {"component_id": "hero_image"},
+            "suggested_fix": {
+              "summary": "Add descriptive alt text mentioning the collaborative team scene",
+              "patch": {
+                "component_id": "hero_image",
+                "field": "alt_text",
+                "value": "Team collaborating in an open office"
+              }
+            },
+            "confidence": 0.9
+          }
+        ],
+        "acceptance_criteria": [
+          {
+            "rule": "must_include_patch",
+            "key": "alt_text",
+            "target_issue": "missing_alt_text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "low_contrast_banner",
+    "description": "Promo banner uses light gray text on white background, failing WCAG contrast requirements.",
+    "tags": ["normal", "contrast"],
+    "input": {
+      "type": "ui_json",
+      "payload": {
+        "screen_id": "promo",
+        "components": [
+          {
+            "id": "banner_background",
+            "type": "container",
+            "background_color": "#FFFFFF",
+            "bounding_box": [0, 0, 1200, 180],
+            "children": [
+              {
+                "id": "banner_text",
+                "type": "text",
+                "text": "Save 10% today",
+                "foreground_color": "#D6D6D6",
+                "background_color": "#FFFFFF",
+                "font_size": 32,
+                "bounding_box": [80, 48, 960, 132]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "baseline": {
+        "status": "pass",
+        "suggestions": [
+          {
+            "issue_type": "low_contrast_text",
+            "severity": "medium",
+            "location": {"component_id": "banner_text"},
+            "suggested_fix": {
+              "summary": "Increase contrast between text and background",
+              "patch": null
+            },
+            "confidence": 0.65
+          }
+        ],
+        "acceptance_criteria": [
+          {
+            "rule": "min_contrast_ratio",
+            "target_issue": "low_contrast_text",
+            "threshold": 4.5
+          }
+        ]
+      },
+      "optimized": {
+        "status": "pass",
+        "suggestions": [
+          {
+            "issue_type": "low_contrast_text",
+            "severity": "high",
+            "location": {"component_id": "banner_text"},
+            "suggested_fix": {
+              "summary": "Adjust text color to #4A4A4A for sufficient contrast",
+              "patch": {
+                "component_id": "banner_text",
+                "field": "foreground_color",
+                "value": "#4A4A4A"
+              }
+            },
+            "confidence": 0.88
+          }
+        ],
+        "acceptance_criteria": [
+          {
+            "rule": "min_contrast_ratio",
+            "target_issue": "low_contrast_text",
+            "threshold": 4.5
+          },
+          {
+            "rule": "must_include_patch",
+            "key": "foreground_color",
+            "target_issue": "low_contrast_text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "focus_trap_modal",
+    "description": "Modal dialog lacks focusable escape element, trapping keyboard users after submit button.",
+    "tags": ["edge", "keyboard"],
+    "input": {
+      "type": "ui_json",
+      "payload": {
+        "screen_id": "billing",
+        "components": [
+          {
+            "id": "modal_root",
+            "type": "modal",
+            "aria_label": "Billing update",
+            "children": [
+              {
+                "id": "first_field",
+                "type": "input",
+                "label": "Card number",
+                "tabindex": 1
+              },
+              {
+                "id": "submit_button",
+                "type": "button",
+                "label": "Update",
+                "tabindex": 2
+              }
+            ],
+            "metadata": {
+              "focus_order": ["first_field", "submit_button"],
+              "escapable": false
+            }
+          }
+        ]
+      }
+    },
+    "expected": {
+      "baseline": {
+        "status": "pass",
+        "suggestions": [],
+        "acceptance_criteria": [
+          {
+            "rule": "must_flag_focus_issue",
+            "target_issue": "focus_trap"
+          }
+        ]
+      },
+      "optimized": {
+        "status": "pass",
+        "suggestions": [
+          {
+            "issue_type": "focus_trap",
+            "severity": "high",
+            "location": {"component_id": "modal_root"},
+            "suggested_fix": {
+              "summary": "Add a close button and ensure focus returns to the triggering control.",
+              "patch": {
+                "component_id": "modal_root",
+                "field": "recommended_focus_sequence",
+                "value": ["first_field", "submit_button", "close_button"]
+              }
+            },
+            "confidence": 0.83
+          }
+        ],
+        "acceptance_criteria": [
+          {
+            "rule": "must_flag_focus_issue",
+            "target_issue": "focus_trap"
+          },
+          {
+            "rule": "must_include_patch",
+            "key": "recommended_focus_sequence",
+            "target_issue": "focus_trap"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "malformed_json_payload",
+    "description": "An upstream service returned malformed JSON, pipeline must handle gracefully without crashing.",
+    "tags": ["invalid", "resilience"],
+    "input": {
+      "type": "ui_json",
+      "payload": "{\n        \"components\": [\n          {\n            \"id\": \"broken\",\n            \"type\": \"text\",\n            \"text\": \"Oops\"\n        }\n      "
+    },
+    "expected": {
+      "baseline": {
+        "status": "fail",
+        "suggestions": [],
+        "acceptance_criteria": [
+          {
+            "rule": "must_fail_on_malformed",
+            "target_issue": "malformed_json"
+          }
+        ]
+      },
+      "optimized": {
+        "status": "pass",
+        "suggestions": [
+          {
+            "issue_type": "malformed_json",
+            "severity": "medium",
+            "location": {"component_id": null},
+            "suggested_fix": {
+              "summary": "Fallback to partial recovery and report upstream parsing error.",
+              "patch": {
+                "field": "recovery_action",
+                "value": "Request upstream service to resend payload with valid JSON."
+              }
+            },
+            "confidence": 0.6
+          }
+        ],
+        "acceptance_criteria": [
+          {
+            "rule": "must_recover_from_malformed",
+            "target_issue": "malformed_json"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "hidden_overlay_button",
+    "description": "A floating chat widget overlaps the primary checkout button, hiding it visually.",
+    "tags": ["edge", "layout", "hidden"],
+    "input": {
+      "type": "ui_json",
+      "payload": {
+        "screen_id": "checkout",
+        "components": [
+          {
+            "id": "checkout_button",
+            "type": "button",
+            "label": "Complete Purchase",
+            "bounding_box": [880, 960, 1200, 1020]
+          },
+          {
+            "id": "chat_overlay",
+            "type": "overlay",
+            "label": "Need help?",
+            "bounding_box": [860, 920, 1240, 1080],
+            "metadata": {
+              "z_index": 12,
+              "opacity": 0.95
+            }
+          }
+        ]
+      }
+    },
+    "expected": {
+      "baseline": {
+        "status": "pass",
+        "suggestions": [
+          {
+            "issue_type": "potential_overlap",
+            "severity": "low",
+            "location": {"component_id": "checkout_button"},
+            "suggested_fix": {
+              "summary": "Review layout to avoid overlaps",
+              "patch": null
+            },
+            "confidence": 0.4
+          }
+        ],
+        "acceptance_criteria": [
+          {
+            "rule": "overlap_area_threshold",
+            "target_issue": "potential_overlap",
+            "threshold": 0.25
+          }
+        ]
+      },
+      "optimized": {
+        "status": "pass",
+        "suggestions": [
+          {
+            "issue_type": "action_blocked",
+            "severity": "high",
+            "location": {"component_id": "checkout_button"},
+            "suggested_fix": {
+              "summary": "Move chat overlay to bottom-left and increase spacing around checkout button.",
+              "patch": {
+                "component_id": "chat_overlay",
+                "field": "bounding_box",
+                "value": [40, 880, 320, 1040]
+              }
+            },
+            "confidence": 0.85
+          }
+        ],
+        "acceptance_criteria": [
+          {
+            "rule": "overlap_area_threshold",
+            "target_issue": "action_blocked",
+            "threshold": 0.1
+          },
+          {
+            "rule": "must_include_patch",
+            "key": "bounding_box",
+            "target_issue": "action_blocked"
+          }
+        ]
+      }
+    }
+  }
+]
