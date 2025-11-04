@@ -1,0 +1,33 @@
+{
+  "screen_id": "promo",
+  "components": [
+    {
+      "id": "promo_modal",
+      "type": "modal",
+      "frame": {"x": 80, "y": 120, "width": 640, "height": 400},
+      "children": [
+        {
+          "id": "promo_text",
+          "type": "text",
+          "value": "Limited offer!",
+          "style": {"color": "#111111", "background_color": "#ffefc0"},
+          "frame": {"x": 110, "y": 150, "width": 300, "height": 64}
+        },
+        {
+          "id": "hidden_button",
+          "type": "button",
+          "label": "Dismiss",
+          "frame": {"x": 500, "y": 460, "width": 120, "height": 40},
+          "style": {"color": "#ffffff", "background_color": "#202124"}
+        }
+      ]
+    },
+    {
+      "id": "overlay_banner",
+      "type": "overlay",
+      "frame": {"x": 480, "y": 440, "width": 160, "height": 80},
+      "style": {"opacity": 0.85, "background_color": "#1a73e8"},
+      "announces": "Promo banner covering buttons"
+    }
+  ]
+}

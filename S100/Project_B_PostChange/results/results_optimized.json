@@ -1,0 +1,183 @@
+{
+  "cases": [
+    {
+      "case_id": "case1_missing_alt",
+      "status": "pass",
+      "latency_ms": 2.84,
+      "matched": 1,
+      "expected": 1,
+      "unmatched_actual": [
+        {
+          "issue_type": "ambiguous_cta_copy",
+          "severity": "medium",
+          "location": {
+            "component_id": "cta_button",
+            "path": "#/components/1"
+          },
+          "suggested_fix": {
+            "action": "revise_label",
+            "patch": {
+              "op": "replace",
+              "path": "#/components/1/label",
+              "value": "Choose pricing plan"
+            },
+            "rationale": "CTA should communicate the outcome of the action."
+          },
+          "confidence": 0.7,
+          "description": "CTA label is vague; improve clarity for screen-reader announcements.",
+          "metadata": {
+            "original_label": "Start"
+          }
+        }
+      ],
+      "accepted_suggestions": 2,
+      "notes": "Suggestion must include accessibility guidance and reference component hero_image."
+    },
+    {
+      "case_id": "case2_low_contrast",
+      "status": "pass",
+      "latency_ms": 2.71,
+      "matched": 1,
+      "expected": 1,
+      "unmatched_actual": [
+        {
+          "issue_type": "low_contrast_text",
+          "severity": "high",
+          "location": {
+            "component_id": "subtitle",
+            "path": "#/components/1"
+          },
+          "suggested_fix": {
+            "action": "adjust_colors",
+            "patch": {
+              "op": "replace",
+              "path": "#/components/1/style/color",
+              "value": "#000000"
+            },
+            "target_ratio": 4.5
+          },
+          "confidence": 0.78,
+          "description": "Contrast ratio 2.64 violates WCAG AA for text.",
+          "metadata": {
+            "current_ratio": 2.6405256342580867
+          }
+        }
+      ],
+      "accepted_suggestions": 2,
+      "notes": "Analyzer must flag low contrast and recommend updated color tokens."
+    },
+    {
+      "case_id": "case3_malformed",
+      "status": "pass",
+      "latency_ms": 3.37,
+      "matched": 0,
+      "expected": 1,
+      "unmatched_actual": [
+        {
+          "issue_type": "invalid_input",
+          "severity": "critical",
+          "location": {
+            "component_id": null
+          },
+          "suggested_fix": {
+            "action": "repair_json",
+            "patch": {
+              "op": "repair",
+              "path": null,
+              "value": null
+            },
+            "notes": "Invalid JSON file 'Project_A_PreChange/data/case3_malformed.json': Expecting property name enclosed in double quotes at line 6"
+          },
+          "confidence": 0.1,
+          "description": "Payload could not be parsed; manual repair required.",
+          "metadata": {
+            "raw_payload": {
+              "type": "json",
+              "path": "Project_A_PreChange/data/case3_malformed.json"
+            }
+          }
+        }
+      ],
+      "accepted_suggestions": 0,
+      "notes": "Pipeline must fail gracefully and surface invalid_input issue type."
+    },
+    {
+      "case_id": "case4_hidden_overlay",
+      "status": "pass",
+      "latency_ms": 2.81,
+      "matched": 1,
+      "expected": 1,
+      "unmatched_actual": [
+        {
+          "issue_type": "interactive_blocked",
+          "severity": "critical",
+          "location": {
+            "blocking_component": "promo_modal",
+            "blocked_component": "hidden_button",
+            "path": "#/components/0"
+          },
+          "suggested_fix": {
+            "action": "reduce_overlay_coverage",
+            "patch": {
+              "op": "replace",
+              "path": "#/components/0/style/opacity",
+              "value": 0.3
+            },
+            "follow_up": "Allow dismiss or reposition overlay."
+          },
+          "confidence": 0.88,
+          "description": "Overlay covers a significant portion of a primary button.",
+          "metadata": {
+            "coverage_ratio": 1.0
+          }
+        }
+      ],
+      "accepted_suggestions": 2,
+      "notes": "Suggestion should mention blocked button and recommend z-index fix."
+    },
+    {
+      "case_id": "case5_nested_duplicates",
+      "status": "pass",
+      "latency_ms": 113.63,
+      "matched": 3,
+      "expected": 3,
+      "unmatched_actual": [
+        {
+          "issue_type": "ambiguous_cta_copy",
+          "severity": "medium",
+          "location": {
+            "component_id": "primary_cta",
+            "path": "#/components/0/children/1/children/1"
+          },
+          "suggested_fix": {
+            "action": "revise_label",
+            "patch": {
+              "op": "replace",
+              "path": "#/components/0/children/1/children/1/label",
+              "value": "Choose pricing plan"
+            },
+            "rationale": "CTA should communicate the outcome of the action."
+          },
+          "confidence": 0.7,
+          "description": "CTA label is vague; improve clarity for screen-reader announcements.",
+          "metadata": {
+            "original_label": "Buy now"
+          }
+        }
+      ],
+      "accepted_suggestions": 4,
+      "notes": "Analyzer should deduplicate CTA suggestions and surface focus trap guidance."
+    }
+  ],
+  "metrics": {
+    "detection_accuracy": 0.8571,
+    "suggestion_coverage": 0.5455,
+    "false_positive_rate": 0.4545,
+    "average_confidence": 0.76,
+    "suggestion_acceptance_rate": 0.9091,
+    "average_latency_ms": 25.07,
+    "median_latency_ms": 2.84,
+    "edge_case_pass_rate": 1.0,
+    "cases_evaluated": 5
+  }
+}
