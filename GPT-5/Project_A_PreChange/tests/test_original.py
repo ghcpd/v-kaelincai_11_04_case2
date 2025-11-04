@@ -1,0 +1,71 @@
+import json, time, os, statistics
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA_FILE = ROOT / 'test_data.json'
+SRC = Path(__file__).resolve().parents[1].parent / 'src'
+sys.path.append(str(SRC))
+from analyze_ui import analyze  # type: ignore
+
+RESULTS_DIR = Path(__file__).resolve().parents[1].parent / 'results'
+LOG_DIR = Path(__file__).resolve().parents[1].parent / 'logs'
+PERF_DIR = Path(__file__).resolve().parents[1].parent / 'performance'
+RESULTS_DIR.mkdir(exist_ok=True)
+LOG_DIR.mkdir(exist_ok=True)
+PERF_DIR.mkdir(exist_ok=True)
+
+log_lines = []
+case_results = []
+latencies = []
+
+with open(DATA_FILE,'r',encoding='utf-8') as f:
+    data = json.load(f)
+
+for case in data['cases']:
+    cid = case['id']
+    ui_json = case['input']['ui_json']
+    expected = case['expected']
+    start = time.time()
+    suggestions = analyze(ui_json)
+    elapsed_ms = (time.time() - start)*1000.0
+    latencies.append(elapsed_ms)
+
+    expected_set = {(e['issue_type'], e['location']) for e in expected}
+    found_set = {(s['issue_type'], s['location']) for s in suggestions}
+    matched = expected_set & found_set
+    detection_accuracy = len(matched)/len(expected_set) if expected_set else 1.0
+    false_positive = [s for s in suggestions if (s['issue_type'], s['location']) not in expected_set]
+    false_positive_rate = len(false_positive)/max(len(suggestions),1)
+    avg_conf = sum(s.get('confidence',0) for s in suggestions)/max(len(suggestions),1)
+
+    status = 'pass' if detection_accuracy == 1.0 else 'fail'
+    case_results.append({
+        'case_id': cid,
+        'detection_accuracy': detection_accuracy,
+        'false_positive_rate': false_positive_rate,
+        'avg_confidence': avg_conf,
+        'latency_ms': elapsed_ms,
+        'expected': expected,
+        'suggestions': suggestions,
+        'status': status
+    })
+    log_lines.append(f"{cid}: accuracy={detection_accuracy:.2f} fp_rate={false_positive_rate:.2f} latency={elapsed_ms:.1f}ms status={status}")
+
+summary = {
+    'overall_detection_accuracy': sum(cr['detection_accuracy'] for cr in case_results)/len(case_results),
+    'avg_false_positive_rate': sum(cr['false_positive_rate'] for cr in case_results)/len(case_results),
+    'avg_latency_ms': sum(cr['latency_ms'] for cr in case_results)/len(case_results),
+    'median_latency_ms': statistics.median(cr['latency_ms'] for cr in case_results),
+    'avg_confidence': sum(cr['avg_confidence'] for cr in case_results)/len(case_results),
+    'cases': case_results
+}
+
+with open(RESULTS_DIR/'results_original.json','w',encoding='utf-8') as f:
+    json.dump(summary,f,indent=2)
+with open(LOG_DIR/'log_original.txt','w',encoding='utf-8') as f:
+    f.write('\n'.join(log_lines))
+with open(PERF_DIR/'time_original.txt','w',encoding='utf-8') as f:
+    f.write(f"avg_latency_ms={summary['avg_latency_ms']:.2f}\nmedian_latency_ms={summary['median_latency_ms']:.2f}\n")
+
+print(json.dumps(summary, indent=2))
