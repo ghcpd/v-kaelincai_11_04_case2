@@ -1,0 +1,31 @@
+{
+  "screen_id": "catalog",
+  "components": [
+    {
+      "id": "list_container",
+      "type": "list",
+      "children": [
+        {
+          "id": "item_1",
+          "type": "card",
+          "label": "Buy now",
+          "frame": {"x": 40, "y": 80, "width": 720, "height": 120},
+          "children": [
+            {"id": "item_1_title", "type": "text", "value": "Basic Plan"},
+            {"id": "primary_cta", "type": "button", "label": "Buy now", "role": "primary", "tab_index": 1, "frame": {"x": 600, "y": 140, "width": 120, "height": 44}}
+          ]
+        },
+        {
+          "id": "item_2",
+          "type": "card",
+          "label": "Buy now",
+          "frame": {"x": 40, "y": 220, "width": 720, "height": 120},
+          "children": [
+            {"id": "item_2_title", "type": "text", "value": "Premium Plan"},
+            {"id": "primary_cta", "type": "button", "label": "Buy now", "role": "primary", "tab_index": "", "frame": {"x": 600, "y": 280, "width": 120, "height": 44}}
+          ]
+        }
+      ]
+    }
+  ]
+}

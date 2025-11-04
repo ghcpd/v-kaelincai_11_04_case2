@@ -1,0 +1,113 @@
+{
+  "cases": [
+    {
+      "case_id": "case1_missing_alt",
+      "expected_suggestions": 1,
+      "matched_suggestions": 1,
+      "unmatched_actual": [],
+      "status": "pass",
+      "latency_ms": 0.91,
+      "notes": []
+    },
+    {
+      "case_id": "case2_low_contrast",
+      "expected_suggestions": 1,
+      "matched_suggestions": 1,
+      "unmatched_actual": [
+        {
+          "issue_type": "low_contrast_text",
+          "severity": "medium",
+          "location": {
+            "component_id": "subtitle",
+            "frame": {
+              "x": 32,
+              "y": 72,
+              "width": 320,
+              "height": 24
+            }
+          },
+          "suggested_fix": {
+            "action": "adjust_colors",
+            "fields": {
+              "color": "#ffffff",
+              "target_ratio": 4.5
+            }
+          },
+          "confidence": 0.6,
+          "description": "Text color contrast ratio 2.64 is below recommended 4.5.",
+          "metadata": {
+            "current_ratio": 2.6405256342580867
+          }
+        }
+      ],
+      "status": "pass",
+      "latency_ms": 0.97,
+      "notes": []
+    },
+    {
+      "case_id": "case3_malformed",
+      "expected_suggestions": 1,
+      "matched_suggestions": 1,
+      "unmatched_actual": [],
+      "status": "pass",
+      "latency_ms": 0.85,
+      "notes": []
+    },
+    {
+      "case_id": "case4_hidden_overlay",
+      "expected_suggestions": 1,
+      "matched_suggestions": 1,
+      "unmatched_actual": [
+        {
+          "issue_type": "interactive_blocked",
+          "severity": "high",
+          "location": {
+            "blocking_component": "promo_modal",
+            "blocked_component": "hidden_button"
+          },
+          "suggested_fix": {
+            "action": "adjust_z_index_or_position",
+            "details": "Ensure overlays dismiss or avoid covering interactive controls."
+          },
+          "confidence": 0.65,
+          "description": "Overlay is positioned on top of an interactive element.",
+          "metadata": {
+            "blocking_frame": {
+              "x": 80,
+              "y": 120,
+              "width": 640,
+              "height": 400
+            },
+            "blocked_frame": {
+              "x": 500,
+              "y": 460,
+              "width": 120,
+              "height": 40
+            }
+          }
+        }
+      ],
+      "status": "pass",
+      "latency_ms": 0.85,
+      "notes": []
+    },
+    {
+      "case_id": "case5_nested_duplicates",
+      "expected_suggestions": 1,
+      "matched_suggestions": 1,
+      "unmatched_actual": [],
+      "status": "pass",
+      "latency_ms": 0.63,
+      "notes": []
+    }
+  ],
+  "metrics": {
+    "detection_accuracy": 1.0,
+    "suggestion_coverage": 1.0,
+    "false_positive_rate": 0.2857,
+    "average_confidence": 0.56,
+    "average_latency_ms": 0.84,
+    "median_latency_ms": 0.85,
+    "cases_evaluated": 5
+  }
+}

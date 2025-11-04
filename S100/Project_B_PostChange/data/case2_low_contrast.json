@@ -1,0 +1,26 @@
+{
+  "screen_id": "settings",
+  "components": [
+    {
+      "id": "settings_title",
+      "type": "text",
+      "value": "Settings",
+      "style": {"color": "#9aa0a6", "background_color": "#ffffff", "font_size": 18},
+      "frame": {"x": 32, "y": 32, "width": 200, "height": 28}
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "value": "Manage your preferences",
+      "style": {"color": "#9aa0a6", "background_color": "#ffffff", "font_size": 14},
+      "frame": {"x": 32, "y": 72, "width": 320, "height": 24}
+    },
+    {
+      "id": "save_button",
+      "type": "button",
+      "label": "Save",
+      "frame": {"x": 600, "y": 420, "width": 100, "height": 40},
+      "style": {"color": "#ffffff", "background_color": "#1a73e8"}
+    }
+  ]
+}

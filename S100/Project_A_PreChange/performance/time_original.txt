@@ -1,0 +1,1 @@
+{"detection_accuracy": 1.0, "suggestion_coverage": 1.0, "false_positive_rate": 0.2857, "average_confidence": 0.56, "average_latency_ms": 0.84, "median_latency_ms": 0.85, "cases_evaluated": 5}
