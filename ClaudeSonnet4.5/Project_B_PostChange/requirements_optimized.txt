@@ -1,2 +1,0 @@
-# Improved UI/UX Analyzer Dependencies
-# Enhanced with color contrast calculation capabilities
