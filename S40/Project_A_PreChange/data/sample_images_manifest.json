@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "id": "case1",
+      "filename": "case1.png",
+      "description": "Generated placeholder hero image gradient for tests"
+    }
+  ],
+  "note": "Images are generated at test time via tests.utils.ensure_sample_images to keep repository lightweight."
+}

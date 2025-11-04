@@ -1,0 +1,91 @@
+{
+  "project": "Project_A_PreChange",
+  "cases": [
+    {
+      "matched": 1,
+      "false_positive": 0,
+      "confidence_samples": [
+        0.72
+      ],
+      "edge_case_pass": true,
+      "case_id": "missing_alt_text",
+      "latency_ms": 0.033,
+      "expected_status": "pass",
+      "actual_count": 1,
+      "expected_count": 1
+    },
+    {
+      "matched": 1,
+      "false_positive": 0,
+      "confidence_samples": [
+        0.55
+      ],
+      "edge_case_pass": true,
+      "case_id": "low_contrast_text",
+      "latency_ms": 0.027,
+      "expected_status": "pass",
+      "actual_count": 1,
+      "expected_count": 1
+    },
+    {
+      "matched": 1,
+      "false_positive": 0,
+      "confidence_samples": [
+        0.4
+      ],
+      "edge_case_pass": true,
+      "case_id": "confusing_button_order",
+      "latency_ms": 0.017,
+      "expected_status": "pass",
+      "actual_count": 1,
+      "expected_count": 1
+    },
+    {
+      "matched": 1,
+      "false_positive": 0,
+      "confidence_samples": [
+        0.1
+      ],
+      "edge_case_pass": true,
+      "case_id": "malformed_json",
+      "latency_ms": 0.052,
+      "expected_status": "fail",
+      "actual_count": 1,
+      "expected_count": 1
+    },
+    {
+      "matched": 0,
+      "false_positive": 0,
+      "confidence_samples": [],
+      "edge_case_pass": true,
+      "case_id": "hidden_overlay",
+      "latency_ms": 0.009,
+      "expected_status": "fail",
+      "actual_count": 0,
+      "expected_count": 0
+    },
+    {
+      "matched": 2,
+      "false_positive": 0,
+      "confidence_samples": [
+        0.48,
+        0.48
+      ],
+      "edge_case_pass": true,
+      "case_id": "deep_nested_focus",
+      "latency_ms": 0.018,
+      "expected_status": "pass",
+      "actual_count": 2,
+      "expected_count": 2
+    }
+  ],
+  "summary": {
+    "detection_accuracy": 1.0,
+    "suggestion_coverage": 1.0,
+    "false_positive_rate": 0.0,
+    "avg_latency_ms": 0.026,
+    "median_latency_ms": 0.022,
+    "avg_confidence": 0.455,
+    "edge_case_pass_rate": 1.0
+  }
+}

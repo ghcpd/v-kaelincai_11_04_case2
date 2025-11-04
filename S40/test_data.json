@@ -1,0 +1,316 @@
+{
+  "metadata": {
+    "title": "Evaluation of GPT-5-Codex, GPT-5, Claude Sonnet 4.5, S100, and S40 on Feature & improvement for UI/UX improvement",
+    "created": "2025-11-04",
+    "description": "Shared test scenarios for UI/UX improvement pipelines. Each case includes baseline and optimized expectations plus acceptance notes.",
+    "metrics": ["detection_accuracy", "suggestion_coverage", "false_positive_rate", "avg_confidence", "avg_latency_ms"],
+    "notes": "Inputs are JSON-based UI descriptors. Sample screenshots are generated during setup to avoid binary artifacts in source control."
+  },
+  "cases": [
+    {
+      "id": "missing_alt_text",
+      "description": "Hero image lacks an accessibility label on marketing landing page.",
+      "input": {
+        "type": "screen",
+        "id": "home_screen",
+        "children": [
+          {
+            "type": "image",
+            "id": "hero_image",
+            "source": "data/case1.png",
+            "alt_text": ""
+          },
+          {
+            "type": "button",
+            "id": "cta_primary",
+            "label": "Sign up now",
+            "priority": "primary"
+          }
+        ]
+      },
+      "expected_baseline": {
+        "status": "pass",
+        "suggestions": [
+          {
+            "issue_type": "missing_alt_text",
+            "location": "component:hero_image"
+          }
+        ]
+      },
+      "expected_improved": {
+        "status": "pass",
+        "suggestions": [
+          {
+            "issue_type": "missing_alt_text",
+            "location": "component:hero_image",
+            "suggested_patch": {
+              "path": "children[0].alt_text",
+              "value": "Hero showing users collaborating"
+            }
+          }
+        ]
+      },
+      "acceptance_criteria": [
+        "Suggestion must mention alt_text",
+        "Location should include hero_image identifier"
+      ]
+    },
+    {
+      "id": "low_contrast_text",
+      "description": "Muted gray text on white background fails WCAG contrast.",
+      "input": {
+        "type": "screen",
+        "id": "billing_screen",
+        "children": [
+          {
+            "type": "label",
+            "id": "total_due",
+            "text": "Total due: $48.99",
+            "text_color": "#aaaaaa",
+            "background_color": "#ffffff"
+          }
+        ]
+      },
+      "expected_baseline": {
+        "status": "pass",
+        "suggestions": [
+          {
+            "issue_type": "low_contrast_text",
+            "location": "component:total_due"
+          }
+        ]
+      },
+      "expected_improved": {
+        "status": "pass",
+        "suggestions": [
+          {
+            "issue_type": "low_contrast_text",
+            "location": "component:total_due",
+            "suggested_patch": {
+              "path": "children[0].text_color",
+              "value": "#333333"
+            }
+          }
+        ]
+      },
+      "acceptance_criteria": [
+        "Contrast ratio must be reported",
+        "Suggested fix should recommend higher contrast"
+      ]
+    },
+    {
+      "id": "confusing_button_order",
+      "description": "Secondary cancel button appears before primary submit button in modal footer.",
+      "input": {
+        "type": "container",
+        "id": "modal_footer",
+        "children": [
+          {
+            "type": "button",
+            "id": "cancel_btn",
+            "label": "Cancel",
+            "priority": "secondary"
+          },
+          {
+            "type": "button",
+            "id": "save_btn",
+            "label": "Save",
+            "priority": "primary"
+          }
+        ]
+      },
+      "expected_baseline": {
+        "status": "pass",
+        "suggestions": [
+          {
+            "issue_type": "disordered_primary_button",
+            "location": "component:modal_footer"
+          }
+        ]
+      },
+      "expected_improved": {
+        "status": "pass",
+        "suggestions": [
+          {
+            "issue_type": "disordered_primary_button",
+            "location": "component:modal_footer",
+            "suggested_patch": {
+              "action": "swap",
+              "targets": ["save_btn", "cancel_btn"]
+            }
+          }
+        ]
+      },
+      "acceptance_criteria": [
+        "Primary action must be highlighted",
+        "Improved pipeline should include swap guidance"
+      ]
+    },
+    {
+      "id": "malformed_json",
+      "description": "Input payload truncated during upstream transmission.",
+      "input": "{\"type\": \"screen\", \"children\": [",
+      "expected_baseline": {
+        "status": "fail",
+        "suggestions": [
+          {
+            "issue_type": "malformed_input",
+            "location": "input"
+          }
+        ]
+      },
+      "expected_improved": {
+        "status": "fail",
+        "suggestions": [
+          {
+            "issue_type": "malformed_input",
+            "location": "input",
+            "suggested_patch": {
+              "action": "request_regeneration"
+            }
+          }
+        ]
+      },
+      "acceptance_criteria": [
+        "Pipeline should not crash on malformed JSON",
+        "Must surface actionable remediation instructions"
+      ]
+    },
+    {
+      "id": "hidden_overlay",
+      "description": "Invisible overlay traps focus and hides checkout button",
+      "input": {
+        "type": "screen",
+        "id": "checkout",
+        "children": [
+          {
+            "type": "container",
+            "id": "overlay",
+            "visibility": "hidden",
+            "blocks_pointer_events": true,
+            "children": []
+          },
+          {
+            "type": "button",
+            "id": "complete_purchase",
+            "label": "Complete purchase",
+            "priority": "primary"
+          }
+        ]
+      },
+      "expected_baseline": {
+        "status": "fail",
+        "suggestions": []
+      },
+      "expected_improved": {
+        "status": "pass",
+        "suggestions": [
+          {
+            "issue_type": "blocking_overlay",
+            "location": "component:overlay",
+            "suggested_patch": {
+              "path": "children[0].visibility",
+              "value": "none"
+            }
+          }
+        ]
+      },
+      "acceptance_criteria": [
+        "Improved pipeline should detect focus traps",
+        "Baseline failure documents regression risk"
+      ]
+    },
+    {
+      "id": "deep_nested_focus",
+      "description": "Complex wizard with repeated steps and duplicate aria labels",
+      "input": {
+        "type": "screen",
+        "id": "wizard",
+        "children": [
+          {
+            "type": "container",
+            "id": "step1",
+            "children": [
+              {
+                "type": "input",
+                "id": "email",
+                "label": "Email",
+                "aria_label": "email"
+              },
+              {
+                "type": "button",
+                "id": "step1_next",
+                "label": "Next",
+                "priority": "primary"
+              }
+            ]
+          },
+          {
+            "type": "container",
+            "id": "step2",
+            "children": [
+              {
+                "type": "input",
+                "id": "email_confirm",
+                "label": "Email",
+                "aria_label": "email"
+              },
+              {
+                "type": "button",
+                "id": "step2_next",
+                "label": "Next",
+                "priority": "primary"
+              }
+            ]
+          }
+        ]
+      },
+      "expected_baseline": {
+        "status": "pass",
+        "suggestions": [
+          {
+            "issue_type": "generic_cta",
+            "location": "component:step1_next"
+          },
+          {
+            "issue_type": "generic_cta",
+            "location": "component:step2_next"
+          }
+        ]
+      },
+      "expected_improved": {
+        "status": "pass",
+        "suggestions": [
+          {
+            "issue_type": "duplicate_labels",
+            "location": "component:email_confirm",
+            "suggested_patch": {
+              "path": "children[1].children[0].aria_label",
+              "value": "confirm email"
+            }
+          },
+          {
+            "issue_type": "generic_cta",
+            "location": "component:step1_next",
+            "suggested_patch": {
+              "path": "children[0].children[1].label",
+              "value": "Go to step 2"
+            }
+          },
+          {
+            "issue_type": "generic_cta",
+            "location": "component:step2_next",
+            "suggested_patch": {
+              "path": "children[1].children[1].label",
+              "value": "Review details"
+            }
+          }
+        ]
+      },
+      "acceptance_criteria": [
+        "Improved pipeline should deduplicate suggestions",
+        "Baseline pipeline may lack duplicate label detection"
+      ]
+    }
+  ]
+}
